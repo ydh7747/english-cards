@@ -1,0 +1,35 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>매일 영어 · 기본 동사 30</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f2ea;color:#173c36;font:16px system-ui,sans-serif;margin:0}main{width:min(94%,560px);margin:4vh auto;padding:6px}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:22px}button,select{font:inherit;color:inherit;border:none;border-radius:14px;padding:13px;background:white;cursor:pointer;font-weight:600}button:hover{filter:brightness(.96)}select{font-size:14px}progress{width:100%;height:8px;accent-color:#16816e;margin:10px 0 18px}#card{width:100%;border-radius:26px;padding:30px 6%;box-shadow:0 8px 24px #143d3210;min-height:355px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:19px;word-break:keep-all}small{font-size:13px;color:#52716a}strong{font: bold clamp(32px,7vw,46px) Georgia;color:#104f43}em{font-style:normal;font-size:23px}span{font-size:20px;line-height:1.5;font-weight:500}mark{background:#ffecaa;color:inherit}i{font:normal 16px/1.6 system-ui}nav{margin:18px 0}nav button{flex:1;background:#fee3b4}#yes{background:#115b4c;color:white}footer button{background:transparent;font-size:14px;padding:10px 5px}#card.back{background:#e1f3e9}button:disabled{opacity:.45;cursor:default}
+</style><main><header><h1>매일 영어</h1><select id="group" aria-label="동사 선택"><option value="">전체 표현 30개</option></select></header>
+<header><small id="count"></small><small id="score"></small></header><progress id="bar"></progress>
+<button id="card" aria-live="polite"></button>
+<nav><button id="no">다시 볼래요</button><button id="yes">기억해요 ✓</button></nav>
+<footer><button id="prev">← 이전</button><button id="reverse">한글 먼저</button><button id="review"></button><button id="next">다음 →</button></footer></main>
+<script>
+const rows=[["get ready","준비하다","I need ten minutes to get ready.","준비하는 데 10분이 필요해요."],["get home","집에 도착하다","Text me when you get home.","집에 도착하면 문자해 줘요."],["get better","나아지다","I hope you get better soon.","빨리 나았으면 좋겠어요."],["get off","내리다","We get off at the next stop.","우리는 다음 정류장에서 내려요."],["get back to","나중에 다시 연락하다","I'll get back to you after lunch.","점심 먹고 다시 연락드릴게요."],["take a break","잠깐 쉬다","Let's take a break for ten minutes.","우리 10분만 쉬어요."],["take your time","천천히 하다","Take your time. There's no rush.","천천히 하세요. 급할 거 없어요."],["take a look","한번 살펴보다","Can you take a look at this email?","이 이메일 한번 봐 주실래요?"],["take care of","돌보다","Can you take care of my dog this weekend?","이번 주말에 제 강아지 좀 돌봐 주실래요?"],["take a while","시간이 좀 걸리다","It might take a while to find a parking spot.","주차할 곳을 찾는 데 시간이 좀 걸릴 수도 있어요."],["make sure","꼭 확인하다","Please make sure the door is locked.","문이 잠겼는지 꼭 확인해 주세요."],["make it","참석할 수 있다","Sorry, I can't make it tonight.","미안해요. 오늘 저녁엔 못 갈 것 같아요."],["make sense","말이 되다","That doesn't make sense to me.","저는 그게 말이 안 된다고 생각해요."],["make a mistake","실수하다","It's okay to make a mistake.","실수해도 괜찮아요."],["make plans","계획을 세우다","Let's make plans for the weekend.","우리 주말 계획을 세워 봐요."],["keep in touch","계속 연락하고 지내다","Let's keep in touch after you move.","이사 가고 나서도 계속 연락해요."],["keep going","계속하다","Keep going. You're almost there!","계속해 봐요. 거의 다 왔어요!"],["keep an eye on","잠깐 지켜보다","Could you keep an eye on my bag for a minute?","잠깐 제 가방 좀 봐 주실래요?"],["keep in mind","염두에 두다","Keep in mind that we close at six.","저희가 6시에 문을 닫는다는 점을 기억해 주세요."],["keep the change","거스름돈을 갖다","You can keep the change.","거스름돈은 가지세요."],["have a minute","잠깐 시간이 있다","Do you have a minute to talk?","잠깐 얘기할 시간 있으세요?"],["have a seat","자리에 앉다","Please have a seat over here.","여기 앉으세요."],["have trouble","어려움을 겪다","I have trouble sleeping these days.","요즘 잠을 잘 못 자요."],["have fun","즐겁게 보내다","Have fun on your trip!","여행 재미있게 다녀오세요!"],["have to","~해야 하다","I have to pick up my son at eight.","8시에 아들을 데리러 가야 해요."],["give me a hand","나를 좀 도와주다","Could you give me a hand with these boxes?","이 상자들 옮기는 것 좀 도와주실래요?"],["give me a call","나에게 전화하다","Give me a call when you're free.","시간 될 때 전화해 주세요."],["give it a try","한번 해 보다","It looks hard, but I'll give it a try.","어려워 보이지만 한번 해 볼게요."],["give up","포기하다","Don't give up just yet.","아직 포기하지 마세요."],["give me a second","잠깐만 기다려 주다","Give me a second. I'll check the schedule.","잠시만요. 일정을 확인해 볼게요."]], el=id=>document.getElementById(id), group=el('group'),card=el('card');
+for(const w of new Set(rows.map(r=>r[0].split(' ')[0])))group.add(new Option(w+' · 5개',w));
+let state={},pos=0,back=false,kr=false,rev=false,list=[];
+try{state=JSON.parse(localStorage.getItem('daily30v1'))||{}}catch{}
+function base(){return rows.map((r,i)=>i).filter(i=>!group.value||rows[i][0].startsWith(group.value+' '))}
+function start(review=false){rev=review;list=base().filter(i=>!rev||state[i]===-1);pos=0;draw()}
+function draw(flip=false){
+back=flip;let ids=base(),known=ids.filter(i=>state[i]===1).length,left=ids.filter(i=>state[i]===-1).length;
+el('score').textContent='기억한 표현 '+known+' / '+ids.length;
+el('bar').max=ids.length;el('bar').value=known;
+el('review').textContent=rev?'복습 종료':'복습 '+left;el('review').disabled=!rev&&!left;
+el('reverse').textContent=kr?'영어 먼저':'한글 먼저';
+let done=pos===list.length;
+el('count').textContent=done?'학습 완료':(rev?'복습 ':'카드 ')+(pos+1)+' / '+list.length;
+for(let id of ['no','yes','next'])el(id).disabled=done;
+el('prev').disabled=!pos;card.className=back?'back':'';
+if(done){card.innerHTML='<strong>Well done!</strong><em>'+(left?'복습할 표현이 '+left+'개 있어요.':'마지막 카드까지 봤어요.')+'</em><small>눌러서 처음부터 다시 보기</small>';return}
+let id=list[pos],[p,m,e,k]=rows[id],sample=e.replace(new RegExp(p,'i'),s=>'<mark>'+s+'</mark>');
+card.innerHTML='<small>'+p.split(' ')[0].toUpperCase()+' &nbsp; · &nbsp; '+(id%5+1)+' / 5</small>'+(kr?'<em>'+m+'</em><i>'+k+'</i>':'')+(!kr||back?'<strong>'+p+'</strong><span>'+sample+'</span>':'')+(!kr&&back?'<em>'+m+'</em><i>'+k+'</i>':'')+'<small>'+(back?'눌러서 다시 가리기':kr?'영어로 말한 뒤 눌러 보세요':'뜻을 떠올린 뒤 눌러 보세요')+'</small>'
+}
+function rate(n){state[list[pos]]=n;try{localStorage.setItem('daily30v1',JSON.stringify(state))}catch{}pos++;draw()}
+card.onclick=()=>pos===list.length?start():draw(!back);
+el('yes').onclick=()=>rate(1);el('no').onclick=()=>rate(-1);
+el('prev').onclick=()=>{pos--;draw()};el('next').onclick=()=>{pos++;draw()};
+el('reverse').onclick=()=>{kr=!kr;draw()};el('review').onclick=()=>start(!rev);group.onchange=()=>start();start()
+</script></html>
